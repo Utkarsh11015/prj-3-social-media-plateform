@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Auth Overlay -->
+    <div id="auth-overlay" class="overlay flex-center">
+        <div class="auth-box glass-panel">
+            <h1>VibeX</h1>
+            <p>Enter your name to continue</p>
+            <form id="login-form">
+                <input type="text" id="username-input" placeholder="Your Name" required autocomplete="off">
+                <button type="submit" class="btn-primary">Enter App</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="hidden">
+        
+        <!-- Sidebar / Header -->
+        <header class="glass-header">
+            <div class="header-content">
+                <h2>VibeX</h2>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span id="display-username">User</span>
+                    <button id="logout-btn" class="btn-icon" title="Logout"><i class="fa-solid fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section glass-panel">
+                <h3>Create New Post</h3>
+                <form id="upload-form">
+                    <div class="file-inputs-container" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="image-input" accept="image/*" required>
+                            <label for="image-input" class="file-label">
+                                <i class="fa-solid fa-image"></i> Choose Photo
+                            </label>
+                            <span id="image-name-display" class="file-name-display"></span>
+                        </div>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="audio-input" accept="audio/*">
+                            <label for="audio-input" class="file-label audio-label">
+                                <i class="fa-solid fa-music"></i> Add Song
+                            </label>
+                            <span id="audio-name-display" class="file-name-display"></span>
+                        </div>
+                    </div>
+                    
+                    <div id="media-preview" class="media-preview hidden"></div>
+                    
+                    <textarea id="caption-input" placeholder="Write a caption..." rows="3"></textarea>
+                    
+                    <button type="submit" id="submit-post-btn" class="btn-primary" disabled>
+                        <i class="fa-solid fa-paper-plane"></i> Share
+                    </button>
+                    <div id="upload-status" class="status-msg"></div>
+                </form>
+            </section>
+
+            <!-- Feed Section -->
+            <section class="feed-section">
+                <div id="feed-container">
+                    <!-- Posts will be injected here via JS -->
+                    <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading posts...</div>
+                </div>
+            </section>
+        </main>
+        
+    </div>
+
+    <!-- Template for a single post (invisible, used by JS) -->
+    <template id="post-template">
+        <article class="post" data-id="">
+            <div class="post-header">
+                <div class="post-header-left">
+                    <div class="avatar-small"><i class="fa-solid fa-user"></i></div>
+                    <div class="post-user-details">
+                        <div class="post-username-line">
+                            <span class="post-username">Username</span>
+                            <i class="fa-solid fa-certificate verified-badge"></i>
+                            <span style="color:var(--text-muted); font-size:0.8rem; margin:0 4px;">•</span>
+                            <button class="btn-follow">Follow</button>
+                        </div>
+                        <span class="suggested-text">Suggested for you</span>
+                    </div>
+                </div>
+                <div class="post-header-right">
+                    <button class="btn-icon"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                </div>
+            </div>
+            
+            <div class="post-media-container">
+                <!-- Media injected here -->
+                <button class="mute-btn hidden"><i class="fa-solid fa-volume-xmark"></i></button>
+            </div>
+            
+            <div class="post-actions">
+                <div class="post-actions-left" style="gap: 1.4rem;">
+                    <div class="action-item">
+                        <i class="fa-regular fa-heart btn-like" style="font-size: 1.5rem;"></i>
+                        <span class="like-count">0</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fa-regular fa-comment" style="font-size: 1.5rem;"></i>
+                        <span class="comment-count">0</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fa-solid fa-retweet" style="font-size: 1.5rem;"></i>
+                        <span>85</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fa-regular fa-paper-plane" style="font-size: 1.5rem;"></i>
+                        <span>4,349</span>
+                    </div>
+                </div>
+                <div class="post-actions-right">
+                    <i class="fa-regular fa-bookmark" style="font-size: 1.5rem; cursor: pointer;"></i>
+                </div>
+            </div>
+            
+            <div class="post-content">
+                <p><span class="post-caption-username">Username</span> <span class="post-caption">Caption</span></p>
+            </div>
+            
+            <div class="post-comments">
+                <div class="comments-list">
+                    <!-- Comments injected here -->
+                </div>
+                <form class="comment-form">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." required>
+                    <button type="submit" class="btn-post-comment">Post</button>
+                </form>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
